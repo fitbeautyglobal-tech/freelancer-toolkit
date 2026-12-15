@@ -6,7 +6,6 @@
   <meta name="description" content="Free practical tools for freelancers: calculate project prices and hourly rates, create professional invoices, and manage client work with confidence.">
   <meta name="theme-color" content="#101827">
   <title>Freelancer Toolkit — Free Tools to Price, Quote & Get Paid</title>
-  <link rel="canonical" href="https://freelancer-toolkit.pages.dev/">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -86,6 +85,9 @@
           <h3>Invoice Generator</h3><p>Create a clean invoice, preview it and print or save it as PDF.</p>
           <a href="#invoice-generator">Create an invoice <span>→</span></a>
         </article>
+        <article class="tool-card"><div class="tool-icon purple">✎</div><div class="tool-kicker">CLIENT QUOTES</div><h3>Quote Generator</h3><p>Prepare a clear project quote with line items and a total.</p><a href="#quote-generator">Build a quote <span>→</span></a></article>
+        <article class="tool-card"><div class="tool-icon blue">▥</div><div class="tool-kicker">PROJECT HEALTH</div><h3>Project Profit Calculator</h3><p>Estimate what remains after project costs and time.</p><a href="#profit-calculator">Check project profit <span>→</span></a></article>
+        <article class="tool-card"><div class="tool-icon green">☷</div><div class="tool-kicker">ORGANIZATION</div><h3>Session Client Tracker</h3><p>Keep a temporary list of client tasks during this browser session.</p><a href="#client-tracker">Open tracker <span>→</span></a></article>
       </div>
     </section>
 
@@ -153,6 +155,53 @@
             <div class="invoice-thanks">Thank you for your business.</div>
           </article>
         </div>
+      </div>
+    </section>
+
+
+    <section class="workspace-section" id="quote-generator">
+      <div class="workspace-copy"><div class="eyebrow">04 / CLIENT QUOTES</div><h2>Turn project details into a clear quote.</h2><p>Enter a project, service price and optional extra costs. Review the quote and print it or save it as a PDF to share with your client.</p><ul class="check-list"><li>Client and project details</li><li>Price and optional expenses</li><li>Printable quote summary</li></ul></div>
+      <div class="calculator panel">
+        <div class="panel-head"><div><span class="panel-tag">FREE GENERATOR</span><h3>Project quote builder</h3></div><span class="panel-symbol">✎</span></div>
+        <div class="field-grid">
+          <label>Your name<input id="quote-seller" maxlength="80" placeholder="Your name"></label>
+          <label>Client name<input id="quote-client" maxlength="80" placeholder="Client name"></label>
+          <label class="full-field">Project / service<input id="quote-project" maxlength="120" placeholder="Describe the work"></label>
+          <label>Service price<input id="quote-price" type="number" min="0" step="0.01" value="500"></label>
+          <label>Extra costs<input id="quote-extra" type="number" min="0" step="0.01" value="0"></label>
+          <label class="full-field">Currency<select id="quote-currency"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="PKR">PKR (Rs)</option><option value="CAD">CAD ($)</option><option value="AUD">AUD ($)</option></select></label>
+        </div>
+        <div class="result-box"><span>Quote total</span><strong id="quote-result">$500.00</strong><small id="quote-summary">Service $500.00 + extra costs $0.00</small></div>
+        <button class="button button-dark" type="button" id="print-quote">Print / Save Quote PDF</button>
+        <p class="fine-print">A quote is an estimate of proposed work. Confirm scope, dates and terms with your client before accepting a project.</p>
+      </div>
+    </section>
+
+    <section class="workspace-section reverse" id="profit-calculator">
+      <div class="workspace-copy"><div class="eyebrow">05 / PROJECT PROFIT</div><h2>See what a project may leave after costs.</h2><p>Compare the amount you charge with direct expenses and the value of your working time. This simple estimate helps you review project economics.</p><ul class="check-list"><li>Project revenue</li><li>Direct project expenses</li><li>Estimated value of your time</li></ul></div>
+      <div class="calculator panel">
+        <div class="panel-head"><div><span class="panel-tag">FREE CALCULATOR</span><h3>Project profit estimator</h3></div><span class="panel-symbol">▥</span></div>
+        <div class="field-grid">
+          <label>Project revenue<input id="profit-revenue" type="number" min="0" step="0.01" value="1000"></label>
+          <label>Direct expenses<input id="profit-expenses" type="number" min="0" step="0.01" value="150"></label>
+          <label class="full-field">Your time value<input id="profit-time" type="number" min="0" step="0.01" value="300"></label>
+          <label class="full-field">Currency<select id="profit-currency"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="PKR">PKR (Rs)</option><option value="CAD">CAD ($)</option><option value="AUD">AUD ($)</option></select></label>
+        </div>
+        <div class="result-box"><span>Estimated amount after costs</span><strong id="profit-result">$550.00</strong><small id="profit-breakdown">Revenue $1,000.00 − expenses $150.00 − time $300.00</small></div>
+        <p class="fine-print">This is a simplified estimate, not accounting, tax or investment advice. It excludes taxes and other overhead unless entered.</p>
+      </div>
+    </section>
+
+    <section class="section" id="client-tracker">
+      <div class="section-heading"><div><div class="eyebrow">06 / CLIENT WORKFLOW</div><h2>A lightweight <span>session task tracker.</span></h2></div><p>Add tasks while this page is open. For privacy, this first version does not upload or permanently save client details.</p></div>
+      <div class="panel tracker-panel">
+        <form id="task-form" class="tracker-form">
+          <label>Task / client<input id="task-name" maxlength="100" placeholder="e.g. Draft homepage for client" required></label>
+          <button class="button button-primary" type="submit">Add task</button>
+        </form>
+        <div id="task-list" class="task-list" aria-live="polite"><p class="empty-tasks">No tasks yet. Add your first task above.</p></div>
+        <button class="button button-outline" id="clear-tasks" type="button">Clear session tasks</button>
+        <p class="fine-print">Tasks exist only in this open page session and disappear when the page is closed or refreshed. Do not enter sensitive client information.</p>
       </div>
     </section>
 
