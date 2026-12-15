@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free practical tools for freelancers: calculate project prices and hourly rates, create professional invoices, and manage client work with confidence.">
+  <meta name="theme-color" content="#101827">
+  <title>Freelancer Toolkit — Free Tools to Price, Quote & Get Paid</title>
+  <link rel="canonical" href="https://freelancer-toolkit.pages.dev/">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"Freelancer Toolkit",
+    "description":"Free practical tools for freelancers and independent professionals.",
+    "url":"https://freelancer-toolkit.pages.dev/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Freelancer Toolkit home"><span class="brand-mark">FT</span><span>Freelancer<span class="brand-light">Toolkit</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#tools">Free tools</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#guides">Guides</a>
+    </nav>
+    <a class="header-cta" href="#tools">Use free tools <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> PRACTICAL TOOLS. BETTER FREELANCE WORK.</div>
+        <h1>Do better work.<br><span>Know your numbers.</span></h1>
+        <p class="hero-lead">Free, straightforward tools to price projects, calculate your rate and create invoices — without signing up or handing over your data.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#tools">Explore free tools <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#how-it-works">See how it works</a>
+        </div>
+        <div class="trust-line"><span>✓</span> Free to use <span>✓</span> No account needed <span>✓</span> Calculations run in your browser</div>
+      </div>
+      <div class="hero-visual" aria-label="Freelance project pricing dashboard illustration">
+        <div class="visual-top"><span class="window-dots">● ● ●</span><span>PROJECT SNAPSHOT</span><span class="live-tag">LIVE</span></div>
+        <div class="visual-card">
+          <div class="visual-label">Estimated project price</div>
+          <div class="visual-number">$1,250<span>.00</span></div>
+          <div class="visual-divider"></div>
+          <div class="visual-row"><span>Estimated hours</span><strong>25 hrs</strong></div>
+          <div class="visual-row"><span>Hourly rate</span><strong>$50.00</strong></div>
+          <div class="visual-row"><span>Extra buffer</span><strong>10%</strong></div>
+          <div class="visual-progress"><span></span></div>
+          <div class="visual-foot"><span>Illustrative example</span><span>Not a quote</span></div>
+        </div>
+        <div class="floating-note"><span class="note-icon">↗</span><span><strong>Work with clarity</strong><small>Price every project confidently</small></span></div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Website benefits">
+      <div><strong>100% free</strong><span>Core tools</span></div>
+      <div><strong>No signup</strong><span>Start immediately</span></div>
+      <div><strong>Private by design</strong><span>Local calculations</span></div>
+      <div><strong>Built for work</strong><span>Freelancers & creators</span></div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="section-heading">
+        <div><div class="eyebrow">YOUR WORKFLOW STARTS HERE</div><h2>Tools that make work <span>simpler.</span></h2></div>
+        <p>Useful calculators and documents for the everyday business side of freelancing.</p>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card featured">
+          <div class="tool-icon purple">⌁</div><div class="tool-kicker">PRICING</div>
+          <h3>Project Pricing Calculator</h3><p>Estimate a fair project price from hours, your rate and an extra buffer.</p>
+          <a href="#project-calculator">Open calculator <span>→</span></a>
+        </article>
+        <article class="tool-card">
+          <div class="tool-icon blue">◷</div><div class="tool-kicker">YOUR RATE</div>
+          <h3>Hourly Rate Calculator</h3><p>Turn your income goal, work hours and expenses into an hourly target.</p>
+          <a href="#hourly-calculator">Calculate your rate <span>→</span></a>
+        </article>
+        <article class="tool-card">
+          <div class="tool-icon green">▤</div><div class="tool-kicker">GET PAID</div>
+          <h3>Invoice Generator</h3><p>Create a clean invoice, preview it and print or save it as PDF.</p>
+          <a href="#invoice-generator">Create an invoice <span>→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace-section" id="project-calculator">
+      <div class="workspace-copy"><div class="eyebrow">01 / PROJECT PRICING</div><h2>Price your next project with a clear plan.</h2><p>Enter the time you expect to spend, your hourly rate and a buffer for revisions or unexpected work. The estimate updates as you type.</p><ul class="check-list"><li>Instant price estimate</li><li>Optional contingency buffer</li><li>Simple breakdown you can explain to a client</li></ul></div>
+      <div class="calculator panel">
+        <div class="panel-head"><div><span class="panel-tag">FREE CALCULATOR</span><h3>Project price estimator</h3></div><span class="panel-symbol">⌁</span></div>
+        <div class="field-grid">
+          <label>Estimated hours<input id="project-hours" type="number" min="0" step="0.5" value="20"></label>
+          <label>Hourly rate<input id="project-rate" type="number" min="0" step="0.5" value="40"></label>
+          <label class="full-field">Extra buffer (%)<input id="project-buffer" type="number" min="0" max="100" step="1" value="10"></label>
+        </div>
+        <div class="result-box"><span>Suggested project estimate</span><strong id="project-result" aria-live="polite">$880.00</strong><small id="project-breakdown">Base $800.00 + $80.00 buffer</small></div>
+        <p class="fine-print">An estimate to help with planning, not financial or tax advice. Adjust it to your scope and local requirements.</p>
+        <button class="button button-dark" id="project-reset" type="button">Reset values</button>
+      </div>
+    </section>
+
+    <section class="workspace-section reverse" id="hourly-calculator">
+      <div class="workspace-copy"><div class="eyebrow">02 / HOURLY RATE</div><h2>Understand the rate behind your income goal.</h2><p>Include your target monthly income, business costs and realistic billable hours. This calculator gives you a starting hourly rate before taxes and other personal adjustments.</p><ul class="check-list"><li>Monthly income goal</li><li>Monthly business expenses</li><li>Realistic billable hours</li></ul></div>
+      <div class="calculator panel">
+        <div class="panel-head"><div><span class="panel-tag">FREE CALCULATOR</span><h3>Hourly rate planner</h3></div><span class="panel-symbol">◷</span></div>
+        <div class="field-grid">
+          <label>Monthly income goal<input id="income-goal" type="number" min="0" step="10" value="3000"></label>
+          <label>Monthly expenses<input id="monthly-expenses" type="number" min="0" step="10" value="300"></label>
+          <label class="full-field">Billable hours per month<input id="billable-hours" type="number" min="0" step="1" value="100"></label>
+        </div>
+        <div class="result-box"><span>Suggested hourly rate</span><strong id="hourly-result" aria-live="polite">$33.00</strong><small id="hourly-breakdown">($3,000 + $300) ÷ 100 hours</small></div>
+        <p class="fine-print">This is a planning estimate before taxes, unpaid leave, savings and other personal costs.</p>
+        <button class="button button-dark" id="hourly-reset" type="button">Reset values</button>
+      </div>
+    </section>
+
+    <section class="invoice-section" id="invoice-generator">
+      <div class="section-heading">
+        <div><div class="eyebrow">03 / INVOICE GENERATOR</div><h2>Create a simple, <span>professional invoice.</span></h2></div>
+        <p>Fill in the details, preview the invoice and use your browser's print option to save it as a PDF.</p>
+      </div>
+      <div class="invoice-layout">
+        <form class="panel invoice-form" id="invoice-form">
+          <h3>Invoice details</h3>
+          <div class="field-grid">
+            <label>Your business / name<input id="seller-name" type="text" maxlength="80" placeholder="Your name or business" required></label>
+            <label>Client name<input id="client-name" type="text" maxlength="80" placeholder="Client or company" required></label>
+            <label>Invoice number<input id="invoice-number" type="text" maxlength="30" value="INV-001"></label>
+            <label>Currency<select id="invoice-currency"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="PKR">PKR (Rs)</option><option value="CAD">CAD ($)</option><option value="AUD">AUD ($)</option></select></label>
+            <label>Invoice date<input id="invoice-date" type="date" required></label>
+            <label>Due date<input id="invoice-due" type="date"></label>
+            <label class="full-field">Description of work<input id="invoice-description" type="text" maxlength="120" placeholder="Website design, writing, consulting..." required></label>
+            <label>Quantity / hours<input id="invoice-quantity" type="number" min="0.01" step="0.01" value="1"></label>
+            <label>Rate / unit price<input id="invoice-price" type="number" min="0" step="0.01" value="250"></label>
+          </div>
+          <button class="button button-primary full-button" type="submit">Update invoice preview</button>
+          <p class="fine-print">This tool creates a basic invoice document. Check local invoicing and tax rules before sending it.</p>
+        </form>
+        <div class="invoice-preview-wrap">
+          <div class="preview-toolbar"><span>LIVE PREVIEW</span><button type="button" class="button button-outline" id="print-invoice">Print / Save PDF ↗</button></div>
+          <article class="invoice-paper" id="invoice-paper">
+            <div class="invoice-paper-top"><div><div class="invoice-word">INVOICE</div><div class="invoice-id" id="preview-number">INV-001</div></div><div class="invoice-stamp">FREELANCER<br>TOOLKIT</div></div>
+            <div class="invoice-parties"><div><small>FROM</small><strong id="preview-seller">Your name or business</strong></div><div><small>BILL TO</small><strong id="preview-client">Client or company</strong></div></div>
+            <div class="invoice-dates"><span>Invoice date <strong id="preview-date">—</strong></span><span>Due date <strong id="preview-due">—</strong></span></div>
+            <div class="invoice-line invoice-line-head"><span>DESCRIPTION</span><span>QTY</span><span>RATE</span><span>AMOUNT</span></div>
+            <div class="invoice-line"><span id="preview-description">Professional services</span><span id="preview-quantity">1</span><span id="preview-rate">$250.00</span><strong id="preview-total">$250.00</strong></div>
+            <div class="invoice-total"><span>Total due</span><strong id="preview-grand-total">$250.00</strong></div>
+            <div class="invoice-thanks">Thank you for your business.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="eyebrow">SIMPLE BY DESIGN</div><h2>Useful work tools. <span>No unnecessary steps.</span></h2>
+      <div class="steps"><div><b>01</b><h3>Choose a tool</h3><p>Open the calculator or generator that matches the task in front of you.</p></div><div><b>02</b><h3>Enter your details</h3><p>Use your own project numbers. Calculations happen locally in your browser.</p></div><div><b>03</b><h3>Use your result</h3><p>Review the estimate or print your invoice. Always check details before sharing.</p></div></div>
+    </section>
+
+    <section class="guides-section" id="guides">
+      <div class="section-heading"><div><div class="eyebrow">LEARN THE BUSINESS SIDE</div><h2>Practical guides, <span>coming next.</span></h2></div><p>We are building original, genuinely useful guides alongside the tools. No copied filler or made-up expert claims.</p></div>
+      <div class="guide-placeholder"><span>✦</span><div><strong>Next development milestone</strong><p>Freelance pricing guide, project scope checklist and client onboarding templates.</p></div><span class="coming-soon">IN DEVELOPMENT</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">FT</span><span>Freelancer<span class="brand-light">Toolkit</span></span></a>
+    <p>Practical tools for independent work.</p>
+    <div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <small>© <span id="year"></span> Freelancer Toolkit. Use estimates responsibly.</small>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
