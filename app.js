@@ -14,6 +14,20 @@ const money = (value, currency = "USD") => {
 };
 const setText = (id, value) => { byId(id).textContent = value; };
 
+function downloadTextFile(content, filename) {
+  if (!content.trim()) return false;
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return true;
+}
+
 function updateProjectEstimate() {
   const hours = numberValue("project-hours");
   const rate = numberValue("project-rate");
@@ -309,6 +323,10 @@ byId("brief-generate").addEventListener("click", () => {
   setText("brief-status", "Brief prepared locally. Review it with the client and confirm every detail.");
 });
 byId("brief-copy").addEventListener("click", () => copyWorkbench("brief-output","brief-status","Brief copied. Review it before sharing."));
+byId("brief-download").addEventListener("click", () => {
+  const content = byId("brief-output").value;
+  setText("brief-status", downloadTextFile(content, "client-discovery-brief.txt") ? "Brief downloaded to your device. Review it before sharing." : "Build the discovery brief before downloading.");
+});
 function updateTimeline() {
   const taskHours = numberValue("time-research") + numberValue("time-production") + numberValue("time-review");
   const weekly = numberValue("time-weekly");
@@ -336,3 +354,7 @@ byId("outreach-generate").addEventListener("click", () => {
   setText("outreach-status","Draft prepared. Personalize it further, verify the facts and send manually only if relevant.");
 });
 byId("outreach-copy").addEventListener("click", () => copyWorkbench("outreach-output","outreach-status","Email draft copied. Personalize it before sending."));
+byId("outreach-download").addEventListener("click", () => {
+  const content = byId("outreach-output").value;
+  setText("outreach-status", downloadTextFile(content, "personalized-outreach-draft.txt") ? "Draft downloaded. Review and personalize it before sending." : "Create the email draft before downloading.");
+});
