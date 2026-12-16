@@ -16,7 +16,9 @@ Free, browser-based tools and practical resources for independent professionals.
 - Manual backlink opportunity and editorial-safety tracker with local CSV export.
 - Client discovery brief builder.
 - Project delivery timeline estimator.
-- Personalized editorial outreach email draft builder (manual sending only).\n- Four original practical guides covering pricing, scope, onboarding and project handover.\n- Frequently asked questions covering privacy, account requirements and tool limitations.
+- Personalized editorial outreach email draft builder (manual sending only).
+- Four original practical guides covering pricing, scope, onboarding and project handover.
+- Frequently asked questions covering privacy, account requirements and tool limitations.
 
 ## Project files
 
@@ -24,7 +26,8 @@ Free, browser-based tools and practical resources for independent professionals.
 - `styles.css` — responsive layout and print styling.
 - `app.js` — client-side tool logic.
 - `about.html`, `privacy.html`, `terms.html`, `contact.html` — project information pages.
-- `robots.txt` — crawler rules and sitemap discovery.\n- `sitemap.xml` — public page sitemap.
+- `robots.txt` — crawler rules and sitemap discovery.
+- `sitemap.xml` — public page sitemap.
 
 ## Run locally
 
