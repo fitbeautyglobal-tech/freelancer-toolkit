@@ -16,7 +16,8 @@ Free, browser-based tools and practical resources for independent professionals.
 - Manual backlink opportunity and editorial-safety tracker with local CSV export.
 - Client discovery brief builder.
 - Project delivery timeline estimator.
-- Personalized editorial outreach email draft builder (manual sending only).\n- Local text downloads for the discovery brief, timeline and outreach draft.
+- Personalized editorial outreach email draft builder (manual sending only).
+- Local text downloads for the discovery brief, timeline and outreach draft.
 - Four original practical guides covering pricing, scope, onboarding and project handover.
 - Frequently asked questions covering privacy, account requirements and tool limitations.
 
