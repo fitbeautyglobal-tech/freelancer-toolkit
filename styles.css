@@ -48,3 +48,6 @@
 .faq-list summary{cursor:pointer;font-size:13px;font-weight:750;color:#172235}
 .faq-list details p{font-size:12px;line-height:1.7;color:var(--muted);margin:12px 0 0}
 @media(max-width:720px){.guide-grid{grid-template-columns:1fr}.faq-section{padding:55px 22px}.guide-card{padding:20px}}
+
+.mobile-nav{display:none}
+@media(max-width:600px){.site-header{height:auto;min-height:66px;flex-wrap:wrap;gap:10px;padding:12px 18px}.mobile-nav{display:flex;order:3;flex:0 0 100%;gap:18px;overflow-x:auto;white-space:nowrap;padding:3px 0 7px;scrollbar-width:thin}.mobile-nav a{font-size:11px;font-weight:700;color:#667287;flex:0 0 auto}.mobile-nav a:hover{color:var(--purple)}html{scroll-padding-top:120px}}
