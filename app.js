@@ -272,3 +272,62 @@ byId("link-export").addEventListener("click", () => {
   anchor.remove();
   URL.revokeObjectURL(url);
 });
+
+
+// Client Workbench — all inputs stay in the current page; no network requests.
+function readField(id) { return byId(id).value.trim(); }
+async function copyWorkbench(outputId, statusId, successMessage) {
+  const value = readField(outputId);
+  if (!value) { setText(statusId, "Generate the draft first."); return; }
+  try {
+    await navigator.clipboard.writeText(value);
+    setText(statusId, successMessage);
+  } catch {
+    byId(outputId).focus();
+    byId(outputId).select();
+    setText(statusId, "Automatic copy was blocked. The text is selected; use your browser's Copy command.");
+  }
+}
+byId("brief-generate").addEventListener("click", () => {
+  const fields = [
+    ["Client / business", readField("brief-client")],
+    ["Project type", readField("brief-type")],
+    ["Main goal", readField("brief-goal")],
+    ["Target audience", readField("brief-audience")],
+    ["Required deliverables", readField("brief-deliverables")],
+    ["Target deadline", readField("brief-deadline")],
+    ["Budget range", readField("brief-budget")]
+  ];
+  const content = "CLIENT DISCOVERY BRIEF\n" + fields.map(([label,value]) => label + ": " + (value || "To confirm")).join("\n") +
+    "\n\nQUESTIONS TO CONFIRM\n1. What is included and excluded?\n2. Who supplies content, access and feedback?\n3. How many review rounds are included?\n4. What are the milestones and approval points?\n5. What are the payment schedule and change-request process?\n\nConfirm all details with the client before work begins.";
+  byId("brief-output").value = content;
+  setText("brief-status", "Brief prepared locally. Review it with the client and confirm every detail.");
+});
+byId("brief-copy").addEventListener("click", () => copyWorkbench("brief-output","brief-status","Brief copied. Review it before sharing."));
+function updateTimeline() {
+  const taskHours = numberValue("time-research") + numberValue("time-production") + numberValue("time-review");
+  const weekly = numberValue("time-weekly");
+  const buffer = Math.min(numberValue("time-buffer"),100);
+  const planned = taskHours * (1 + buffer / 100);
+  const weeks = weekly > 0 ? planned / weekly : null;
+  setText("time-result", weeks === null ? "Enter weekly capacity" : weeks.toFixed(2) + (weeks === 1 ? " week" : " weeks"));
+  setText("time-breakdown", taskHours.toFixed(1) + " task hours + " + buffer + "% buffer = " + planned.toFixed(1) + " planned hours");
+  setText("time-status", weekly <= 0 ? "Weekly available hours must be greater than zero." : "Planning estimate only. Add calendar gaps for client feedback, holidays and dependencies.");
+}
+["time-research","time-production","time-review","time-weekly","time-buffer"].forEach(id => byId(id).addEventListener("input",updateTimeline));
+updateTimeline();
+byId("outreach-generate").addEventListener("click", () => {
+  const name = readField("outreach-name") || "Hello";
+  const sender = readField("outreach-sender") || "[Your name]";
+  const page = readField("outreach-page") || "[relevant article]";
+  const resource = readField("outreach-resource");
+  const reason = readField("outreach-reason");
+  if (!resource || !reason) {
+    setText("outreach-status","Add your genuinely useful resource and a specific reason before drafting.");
+    return;
+  }
+  const draft = "Subject: A useful resource for your readers\n\n" + name + ",\n\nI was reading " + page + " and appreciated the work you have put into it. " + reason + "\n\nI have created " + resource + ". If you think it would genuinely help your readers, you are welcome to review it. No worries if it is not a fit.\n\nThank you for your time,\n" + sender;
+  byId("outreach-output").value = draft;
+  setText("outreach-status","Draft prepared. Personalize it further, verify the facts and send manually only if relevant.");
+});
+byId("outreach-copy").addEventListener("click", () => copyWorkbench("outreach-output","outreach-status","Email draft copied. Personalize it before sending."));
