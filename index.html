@@ -24,7 +24,7 @@
     <nav aria-label="Main navigation">
       <a href="#tools">Free tools</a>
       <a href="#how-it-works">How it works</a>
-      <a href="#growth-desk">Growth desk</a><a href="#guides">Guides</a>
+      <a href="#growth-desk">Growth desk</a><a href="#client-workbench">Client workbench</a><a href="#guides">Guides</a>
     </nav>
     <a class="header-cta" href="#tools">Use free tools <span aria-hidden="true">↗</span></a>
   </header>
@@ -221,6 +221,50 @@
         <article class="growth-card"><span class="growth-number">04 · ETHICAL SEO RESEARCH</span><h3>Backlink opportunity & safety tracker</h3><p>Record relevant websites you may contact. Review editorial quality manually; this tool does not scrape sites, create links or send outreach.</p><div class="field-grid">
           <label class="full-field">Website / domain<input id="link-domain" maxlength="180" placeholder="https://example.com"></label><label>Why is it relevant?<select id="link-relevance"><option value="Strong">Strong topic match</option><option value="Some">Some audience overlap</option><option value="Weak">Weak / unclear match</option></select></label><label>Editorial quality<select id="link-quality"><option value="Reviewed">Reviewed and useful</option><option value="Unknown">Not reviewed yet</option><option value="Low">Thin / spam-like</option></select></label><label class="full-field">Personalized reason to contact<input id="link-reason" maxlength="180" placeholder="What useful resource could you offer?"></label>
         </div><button class="button button-primary" id="link-add" type="button">Add opportunity</button><div id="link-list" class="opportunity-list" aria-live="polite"><p class="empty-tasks">No opportunities recorded yet.</p></div><div class="tracker-actions"><button class="button button-outline" id="link-export" type="button">Export CSV</button><button class="button button-outline" id="link-clear" type="button">Clear list</button></div><p class="fine-print">Avoid paid ranking links, bulk link exchanges and mass directory submissions. Only pursue relevant, editorially legitimate opportunities. Entries remain in page memory until refresh.</p></article>
+      </div>
+    </section>
+
+
+    <section class="section workbench-section" id="client-workbench">
+      <div class="section-heading"><div><div class="eyebrow">08 / CLIENT WORKBENCH</div><h2>Turn a new enquiry into <span>a clear next step.</span></h2></div><p>Practical, editable planning tools for real client conversations. Drafts stay in this browser tab; nothing is sent automatically.</p></div>
+      <div class="growth-grid">
+        <article class="growth-card"><span class="growth-number">01 · FIRST CONTACT</span><h3>Client discovery brief</h3><p>Capture the essentials before estimating a project. Use the generated brief to guide a real conversation.</p>
+          <div class="field-grid">
+            <label>Client / business<input id="brief-client" maxlength="100" placeholder="Business or contact name"></label>
+            <label>Project type<input id="brief-type" maxlength="100" placeholder="e.g. Landing page"></label>
+            <label class="full-field">Main goal<textarea id="brief-goal" maxlength="500" rows="2" placeholder="What should this project achieve?"></textarea></label>
+            <label class="full-field">Target audience<textarea id="brief-audience" maxlength="300" rows="2" placeholder="Who is this for?"></textarea></label>
+            <label class="full-field">Required deliverables<textarea id="brief-deliverables" maxlength="500" rows="2" placeholder="List the work and expected files"></textarea></label>
+            <label>Target deadline<input id="brief-deadline" type="date"></label>
+            <label>Budget range<input id="brief-budget" maxlength="80" placeholder="Optional; ask respectfully"></label>
+          </div>
+          <button class="button button-primary" id="brief-generate" type="button">Build discovery brief</button>
+          <textarea id="brief-output" class="workbench-output" rows="9" readonly aria-label="Generated client discovery brief" placeholder="Your structured brief will appear here."></textarea>
+          <button class="button button-outline" id="brief-copy" type="button">Copy brief</button><p class="fine-print" id="brief-status" aria-live="polite">Avoid adding passwords, payment details or confidential client data.</p>
+        </article>
+        <article class="growth-card"><span class="growth-number">02 · PROJECT PLANNING</span><h3>Realistic delivery timeline planner</h3><p>Estimate a working schedule from task hours, weekly capacity and a buffer for reviews or delays.</p>
+          <div class="field-grid">
+            <label>Research & planning hours<input id="time-research" type="number" min="0" step="0.5" value="3"></label>
+            <label>Production hours<input id="time-production" type="number" min="0" step="0.5" value="16"></label>
+            <label>Review & revisions hours<input id="time-review" type="number" min="0" step="0.5" value="4"></label>
+            <label>Available project hours / week<input id="time-weekly" type="number" min="0" step="0.5" value="15"></label>
+            <label class="full-field">Schedule buffer (%)<input id="time-buffer" type="number" min="0" max="100" step="1" value="20"></label>
+          </div>
+          <div class="result-box"><span>Estimated working duration</span><strong id="time-result">1.84 weeks</strong><small id="time-breakdown">23 task hours + 20% buffer</small></div>
+          <p class="fine-print" id="time-status" aria-live="polite">Planning estimate, not a guaranteed delivery date. Confirm client response times and dependencies.</p>
+        </article>
+        <article class="growth-card"><span class="growth-number">03 · EDITORIAL OUTREACH</span><h3>Personalized resource outreach draft</h3><p>Write a respectful, specific message to a relevant publisher. It does not send email or promise a backlink.</p>
+          <div class="field-grid">
+            <label>Publisher / editor name<input id="outreach-name" maxlength="100" placeholder="Name, if known"></label>
+            <label>Your name<input id="outreach-sender" maxlength="100" placeholder="Your name"></label>
+            <label class="full-field">Relevant article or page<input id="outreach-page" maxlength="240" placeholder="Article title or URL"></label>
+            <label class="full-field">Your genuinely useful resource<input id="outreach-resource" maxlength="240" placeholder="What resource could help their readers?"></label>
+            <label class="full-field">Why it is relevant<input id="outreach-reason" maxlength="400" placeholder="One specific, thoughtful reason"></label>
+          </div>
+          <button class="button button-primary" id="outreach-generate" type="button">Draft personal email</button>
+          <textarea id="outreach-output" class="workbench-output" rows="9" readonly aria-label="Outreach email draft" placeholder="Your email draft will appear here."></textarea>
+          <button class="button button-outline" id="outreach-copy" type="button">Copy email draft</button><p class="fine-print" id="outreach-status" aria-live="polite">Only contact relevant publishers with a genuine reason. Respect no-reply requests; avoid bulk or automated sending.</p>
+        </article>
       </div>
     </section>
 
