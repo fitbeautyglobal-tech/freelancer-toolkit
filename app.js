@@ -339,6 +339,30 @@ function updateTimeline() {
 }
 ["time-research","time-production","time-review","time-weekly","time-buffer"].forEach(id => byId(id).addEventListener("input",updateTimeline));
 updateTimeline();
+byId("time-download").addEventListener("click", () => {
+  const research = numberValue("time-research");
+  const production = numberValue("time-production");
+  const review = numberValue("time-review");
+  const weekly = numberValue("time-weekly");
+  const buffer = Math.min(numberValue("time-buffer"), 100);
+  const taskHours = research + production + review;
+  const planned = taskHours * (1 + buffer / 100);
+  const duration = weekly > 0 ? (planned / weekly).toFixed(2) + " weeks" : "Not available — enter weekly capacity";
+  const lines = [
+    "PROJECT DELIVERY TIMELINE",
+    "Research & planning: " + research + " hours",
+    "Production: " + production + " hours",
+    "Review & revisions: " + review + " hours",
+    "Total task hours: " + taskHours.toFixed(1),
+    "Schedule buffer: " + buffer + "%",
+    "Planned hours: " + planned.toFixed(1),
+    "Available hours per week: " + weekly,
+    "Estimated duration: " + duration,
+    "",
+    "Planning estimate only. Add calendar gaps for client feedback, holidays and dependencies."
+  ];
+  setText("time-status", downloadTextFile(lines.join("\n"), "project-delivery-timeline.txt") ? "Timeline downloaded. Add calendar gaps for feedback and dependencies." : "Unable to prepare timeline download.");
+});
 byId("outreach-generate").addEventListener("click", () => {
   const name = readField("outreach-name") || "Hello";
   const sender = readField("outreach-sender") || "[Your name]";
