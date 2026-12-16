@@ -9,7 +9,7 @@ Free, browser-based tools and practical resources for independent professionals.
 - Invoice generator with live preview and browser print / Save as PDF.
 - Project quote builder with printable quote output.
 - Project profit estimator.
-- Temporary session task tracker (not persisted or uploaded).
+- Temporary session task tracker (not persisted or uploaded).\n- Retainer income and capacity planner.\n- Payment processing fee estimator (uses fees entered by the visitor).\n- Project scope checklist builder with optional clipboard copy.\n- Manual backlink opportunity and editorial-safety tracker with local CSV export; no scraping, automated link creation or outreach.
 
 ## Project files
 
@@ -25,11 +25,11 @@ This is a static website. Open `index.html` in a modern browser, or serve the re
 
 ## Privacy notes
 
-Calculators and document generators run in the browser. The task tracker exists only in page memory for the current session. Do not enter confidential or sensitive information. Review the Privacy page whenever new services are introduced.
+Calculators, document generators and Growth Desk utilities run in the browser. Task and backlink research entries exist only in page memory for the current session. CSV export is generated locally only when requested. Do not enter confidential or sensitive information. Review the Privacy page whenever new services are introduced.
 
 ## Deployment status
 
-The source is in the `main` branch. Public hosting, live-domain canonical URLs, sitemap submission, and final cross-browser testing are still pending. Do not treat the project as launched until these checks are completed.
+The source is in the `main` branch. A Worker deployment was previously created at `freelancer-toolkit.fitbeautyglobal.workers.dev`. Recheck the current deployment after source updates. Full browser, mobile, accessibility and cross-browser testing remain pending.
 
 ## Cost policy
 

@@ -24,7 +24,7 @@
     <nav aria-label="Main navigation">
       <a href="#tools">Free tools</a>
       <a href="#how-it-works">How it works</a>
-      <a href="#guides">Guides</a>
+      <a href="#growth-desk">Growth desk</a><a href="#guides">Guides</a>
     </nav>
     <a class="header-cta" href="#tools">Use free tools <span aria-hidden="true">↗</span></a>
   </header>
@@ -202,6 +202,25 @@
         <div id="task-list" class="task-list" aria-live="polite"><p class="empty-tasks">No tasks yet. Add your first task above.</p></div>
         <button class="button button-outline" id="clear-tasks" type="button">Clear session tasks</button>
         <p class="fine-print">Tasks exist only in this open page session and disappear when the page is closed or refreshed. Do not enter sensitive client information.</p>
+      </div>
+    </section>
+
+
+    <section class="section growth-desk" id="growth-desk">
+      <div class="section-heading"><div><div class="eyebrow">07 / FREELANCE GROWTH DESK</div><h2>Run the business side <span>with more clarity.</span></h2></div><p>Four practical workspaces for planning retainers, understanding payment fees, preparing client scopes and researching backlink opportunities. No AI connection, account or external API.</p></div>
+      <div class="growth-grid">
+        <article class="growth-card"><span class="growth-number">01 · RECURRING WORK</span><h3>Retainer & recurring income planner</h3><p>Estimate monthly revenue from clients, hours and a planned monthly package price.</p><div class="field-grid">
+          <label>Clients<input id="retainer-clients" type="number" min="0" max="500" value="3"></label><label>Monthly fee per client<input id="retainer-fee" type="number" min="0" step="0.01" value="400"></label><label>Hours per client<input id="retainer-hours" type="number" min="0" step="0.5" value="8"></label><label>Monthly capacity (hours)<input id="retainer-capacity" type="number" min="0" step="1" value="40"></label>
+        </div><div class="result-box"><span>Planned monthly revenue</span><strong id="retainer-result">$1,200.00</strong><small id="retainer-breakdown">24 planned hours · 40 available</small></div><p class="fine-print" id="retainer-status" aria-live="polite">Capacity estimate only; confirm the scope of each retainer.</p></article>
+        <article class="growth-card"><span class="growth-number">02 · PAYMENT MATH</span><h3>Payment fee & net amount calculator</h3><p>Model a percentage fee plus a fixed fee. Enter the fee shown by your payment provider; no provider connection is made.</p><div class="field-grid">
+          <label>Client payment<input id="fee-payment" type="number" min="0" step="0.01" value="500"></label><label>Percentage fee (%)<input id="fee-percent" type="number" min="0" max="100" step="0.01" value="2.9"></label><label>Fixed fee<input id="fee-fixed" type="number" min="0" step="0.01" value="0.30"></label><label>Currency<select id="fee-currency"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="PKR">PKR (Rs)</option><option value="CAD">CAD ($)</option><option value="AUD">AUD ($)</option></select></label>
+        </div><div class="result-box"><span>Estimated amount after fees</span><strong id="fee-result">$485.20</strong><small id="fee-breakdown">Estimated fee: $14.80</small></div><p class="fine-print">Illustrative only. Actual provider, country, currency-conversion and withdrawal charges may differ.</p></article>
+        <article class="growth-card"><span class="growth-number">03 · CLIENT CLARITY</span><h3>Project scope checklist builder</h3><p>Prepare a plain-language scope checklist before work begins. It stays in this page until you leave or refresh.</p><label>Project name<input id="scope-project" maxlength="100" placeholder="e.g. Website redesign"></label><div class="scope-checks">
+          <label><input type="checkbox" name="scope-item" value="Deliverables are listed"> Deliverables are listed</label><label><input type="checkbox" name="scope-item" value="Revision rounds are agreed"> Revision rounds are agreed</label><label><input type="checkbox" name="scope-item" value="Timeline and milestones are agreed"> Timeline and milestones are agreed</label><label><input type="checkbox" name="scope-item" value="Client responsibilities are clear"> Client responsibilities are clear</label><label><input type="checkbox" name="scope-item" value="Payment schedule is agreed"> Payment schedule is agreed</label><label><input type="checkbox" name="scope-item" value="Out-of-scope changes are defined"> Out-of-scope changes are defined</label>
+        </div><button class="button button-dark" id="scope-copy" type="button">Copy scope checklist</button><p class="fine-print" id="scope-status" aria-live="polite">A planning aid, not a legal contract.</p></article>
+        <article class="growth-card"><span class="growth-number">04 · ETHICAL SEO RESEARCH</span><h3>Backlink opportunity & safety tracker</h3><p>Record relevant websites you may contact. Review editorial quality manually; this tool does not scrape sites, create links or send outreach.</p><div class="field-grid">
+          <label class="full-field">Website / domain<input id="link-domain" maxlength="180" placeholder="https://example.com"></label><label>Why is it relevant?<select id="link-relevance"><option value="Strong">Strong topic match</option><option value="Some">Some audience overlap</option><option value="Weak">Weak / unclear match</option></select></label><label>Editorial quality<select id="link-quality"><option value="Reviewed">Reviewed and useful</option><option value="Unknown">Not reviewed yet</option><option value="Low">Thin / spam-like</option></select></label><label class="full-field">Personalized reason to contact<input id="link-reason" maxlength="180" placeholder="What useful resource could you offer?"></label>
+        </div><button class="button button-primary" id="link-add" type="button">Add opportunity</button><div id="link-list" class="opportunity-list" aria-live="polite"><p class="empty-tasks">No opportunities recorded yet.</p></div><div class="tracker-actions"><button class="button button-outline" id="link-export" type="button">Export CSV</button><button class="button button-outline" id="link-clear" type="button">Clear list</button></div><p class="fine-print">Avoid paid ranking links, bulk link exchanges and mass directory submissions. Only pursue relevant, editorially legitimate opportunities. Entries remain in page memory until refresh.</p></article>
       </div>
     </section>
 

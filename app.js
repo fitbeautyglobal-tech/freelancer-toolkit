@@ -167,3 +167,108 @@ byId("task-form").addEventListener("submit", event => {
   renderTasks();
 });
 byId("clear-tasks").addEventListener("click", () => { sessionTasks.length = 0; renderTasks(); });
+
+
+// Freelance Growth Desk — browser-only utilities; no API calls or persistent storage.
+function updateRetainer() {
+  const clients = Math.min(numberValue("retainer-clients"), 500);
+  const fee = numberValue("retainer-fee");
+  const hours = numberValue("retainer-hours") * clients;
+  const capacity = numberValue("retainer-capacity");
+  setText("retainer-result", money(clients * fee));
+  setText("retainer-breakdown", hours + " planned hours · " + capacity + " available");
+  setText("retainer-status", hours > capacity ? "Warning: planned hours exceed the capacity entered." : "Capacity estimate only; confirm each client's scope.");
+}
+["retainer-clients","retainer-fee","retainer-hours","retainer-capacity"].forEach(id => byId(id).addEventListener("input", updateRetainer));
+updateRetainer();
+
+function updatePaymentFee() {
+  const payment = numberValue("fee-payment");
+  const percent = Math.min(numberValue("fee-percent"), 100);
+  const fixed = numberValue("fee-fixed");
+  const fee = Math.min(payment, payment * percent / 100 + fixed);
+  const currency = byId("fee-currency").value;
+  setText("fee-result", money(payment - fee, currency));
+  setText("fee-breakdown", "Estimated fee: " + money(fee, currency));
+}
+["fee-payment","fee-percent","fee-fixed","fee-currency"].forEach(id => {
+  byId(id).addEventListener("input", updatePaymentFee);
+  byId(id).addEventListener("change", updatePaymentFee);
+});
+updatePaymentFee();
+
+byId("scope-copy").addEventListener("click", async () => {
+  const project = safeValue("scope-project", "Untitled project");
+  const selected = Array.from(document.querySelectorAll('input[name="scope-item"]:checked')).map(input => "☐ " + input.value);
+  const content = "PROJECT SCOPE CHECKLIST\nProject: " + project + "\n\n" + (selected.length ? selected.join("\n") : "No checklist items selected.") + "\n\nConfirm scope, responsibilities, timeline and payment terms with the client.";
+  try {
+    await navigator.clipboard.writeText(content);
+    setText("scope-status", "Checklist copied. Review and agree it with your client.");
+  } catch {
+    setText("scope-status", "Copy was blocked by this browser. Select the checklist items and copy them manually.");
+  }
+});
+
+const linkOpportunities = [];
+function renderLinkOpportunities() {
+  const list = byId("link-list");
+  list.replaceChildren();
+  if (!linkOpportunities.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-tasks";
+    empty.textContent = "No opportunities recorded yet.";
+    list.append(empty);
+    return;
+  }
+  linkOpportunities.forEach((entry, index) => {
+    const row = document.createElement("div");
+    row.className = "opportunity-item";
+    const details = document.createElement("div");
+    const domain = document.createElement("strong");
+    domain.textContent = entry.domain;
+    const meta = document.createElement("small");
+    meta.textContent = entry.relevance + " relevance · " + entry.quality + " quality";
+    const reason = document.createElement("p");
+    reason.textContent = entry.reason || "No contact reason added.";
+    details.append(domain, meta, reason);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "task-remove";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", "Remove opportunity " + entry.domain);
+    remove.addEventListener("click", () => { linkOpportunities.splice(index, 1); renderLinkOpportunities(); });
+    row.append(details, remove);
+    list.append(row);
+  });
+}
+byId("link-add").addEventListener("click", () => {
+  const raw = byId("link-domain").value.trim();
+  if (!raw) { renderLinkOpportunities(); return; }
+  let parsed;
+  try { parsed = new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw); }
+  catch { byId("link-domain").setCustomValidity("Enter a valid website domain."); byId("link-domain").reportValidity(); return; }
+  if (!["http:","https:"].includes(parsed.protocol) || !parsed.hostname.includes(".")) {
+    byId("link-domain").setCustomValidity("Enter a valid website domain."); byId("link-domain").reportValidity(); return;
+  }
+  byId("link-domain").setCustomValidity("");
+  if (linkOpportunities.some(item => item.domain.toLowerCase() === parsed.hostname.toLowerCase())) return;
+  linkOpportunities.push({domain:parsed.hostname.toLowerCase(),relevance:byId("link-relevance").value,quality:byId("link-quality").value,reason:byId("link-reason").value.trim()});
+  byId("link-domain").value = "";
+  byId("link-reason").value = "";
+  renderLinkOpportunities();
+});
+byId("link-clear").addEventListener("click", () => { linkOpportunities.length = 0; renderLinkOpportunities(); });
+byId("link-export").addEventListener("click", () => {
+  if (!linkOpportunities.length) return;
+  const cell = value => '"' + String(value).replace(/"/g, '""').replace(/[\r\n]+/g, " ") + '"';
+  const csv = [["Domain","Relevance","Editorial quality","Contact reason"], ...linkOpportunities.map(item => [item.domain,item.relevance,item.quality,item.reason])].map(row => row.map(cell).join(",")).join("\r\n");
+  const blob = new Blob(["\uFEFF" + csv], {type:"text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "freelancer-backlink-opportunities.csv";
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
+});
