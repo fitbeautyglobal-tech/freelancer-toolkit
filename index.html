@@ -60,7 +60,7 @@
         <div class="trust-line"><span>✓</span> Free to use <span>✓</span> No account needed <span>✓</span> Calculations run in your browser</div>
       </div>
       <div class="hero-visual" aria-label="Freelance project pricing dashboard illustration">
-        <div class="visual-top"><span class="window-dots">● ● ●</span><span>PROJECT SNAPSHOT</span><span class="live-tag">LIVE</span></div>
+        <div class="visual-top"><span class="window-dots">● ● ●</span><span>PROJECT SNAPSHOT</span><span class="live-tag">EXAMPLE</span></div>
         <div class="visual-card">
           <div class="visual-label">Estimated project price</div>
           <div class="visual-number">$1,250<span>.00</span></div>
@@ -258,7 +258,7 @@
           </div>
           <button class="button button-primary" id="brief-generate" type="button">Build discovery brief</button>
           <textarea id="brief-output" class="workbench-output" rows="9" readonly aria-label="Generated client discovery brief" placeholder="Your structured brief will appear here."></textarea>
-          <button class="button button-outline" id="brief-copy" type="button">Copy brief</button><p class="fine-print" id="brief-status" aria-live="polite">Avoid adding passwords, payment details or confidential client data.</p>
+          <div class="tracker-actions"><button class="button button-outline" id="brief-copy" type="button">Copy brief</button><button class="button button-outline" id="brief-download" type="button">Download brief .txt</button></div><p class="fine-print" id="brief-status" aria-live="polite">Avoid adding passwords, payment details or confidential client data.</p>
         </article>
         <article class="growth-card"><span class="growth-number">02 · PROJECT PLANNING</span><h3>Realistic delivery timeline planner</h3><p>Estimate a working schedule from task hours, weekly capacity and a buffer for reviews or delays.</p>
           <div class="field-grid">
@@ -269,7 +269,7 @@
             <label class="full-field">Schedule buffer (%)<input id="time-buffer" type="number" min="0" max="100" step="1" value="20"></label>
           </div>
           <div class="result-box"><span>Estimated working duration</span><strong id="time-result">1.84 weeks</strong><small id="time-breakdown">23 task hours + 20% buffer</small></div>
-          <p class="fine-print" id="time-status" aria-live="polite">Planning estimate, not a guaranteed delivery date. Confirm client response times and dependencies.</p>
+          <p class="fine-print" id="time-status" aria-live="polite">Planning estimate, not a guaranteed delivery date. Confirm client response times and dependencies.</p><button class="button button-outline" id="time-download" type="button">Download timeline .txt</button>
         </article>
         <article class="growth-card"><span class="growth-number">03 · EDITORIAL OUTREACH</span><h3>Personalized resource outreach draft</h3><p>Write a respectful, specific message to a relevant publisher. It does not send email or promise a backlink.</p>
           <div class="field-grid">
@@ -281,7 +281,7 @@
           </div>
           <button class="button button-primary" id="outreach-generate" type="button">Draft personal email</button>
           <textarea id="outreach-output" class="workbench-output" rows="9" readonly aria-label="Outreach email draft" placeholder="Your email draft will appear here."></textarea>
-          <button class="button button-outline" id="outreach-copy" type="button">Copy email draft</button><p class="fine-print" id="outreach-status" aria-live="polite">Only contact relevant publishers with a genuine reason. Respect no-reply requests; avoid bulk or automated sending.</p>
+          <div class="tracker-actions"><button class="button button-outline" id="outreach-copy" type="button">Copy email draft</button><button class="button button-outline" id="outreach-download" type="button">Download email .txt</button></div><p class="fine-print" id="outreach-status" aria-live="polite">Only contact relevant publishers with a genuine reason. Respect no-reply requests; avoid bulk or automated sending.</p>
         </article>
       </div>
     </section>
