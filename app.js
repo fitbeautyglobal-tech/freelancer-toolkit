@@ -260,7 +260,12 @@ byId("link-add").addEventListener("click", () => {
 byId("link-clear").addEventListener("click", () => { linkOpportunities.length = 0; renderLinkOpportunities(); });
 byId("link-export").addEventListener("click", () => {
   if (!linkOpportunities.length) return;
-  const cell = value => '"' + String(value).replace(/"/g, '""').replace(/[\r\n]+/g, " ") + '"';
+  const cell = value => {
+    const raw = String(value).replace(/[\r\n]+/g, " ");
+    const first = raw.charAt(0);
+    const protectedValue = ["=", "+", "-", "@"].includes(first) || raw.charCodeAt(0) === 9 || raw.charCodeAt(0) === 13 ? "'" + raw : raw;
+    return '"' + protectedValue.replace(/"/g, '""') + '"';
+  };
   const csv = [["Domain","Relevance","Editorial quality","Contact reason"], ...linkOpportunities.map(item => [item.domain,item.relevance,item.quality,item.reason])].map(row => row.map(cell).join(",")).join("\r\n");
   const blob = new Blob(["\uFEFF" + csv], {type:"text/csv;charset=utf-8"});
   const url = URL.createObjectURL(blob);
