@@ -1,2 +1,3 @@
 User-agent: *
-Allow: /\nSitemap: https://freelancer-toolkit.fitbeautyglobal.workers.dev/sitemap.xml\n
+Allow: /
+Sitemap: https://freelancer-toolkit.fitbeautyglobal.workers.dev/sitemap.xml
