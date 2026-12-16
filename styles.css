@@ -23,3 +23,10 @@
 .opportunity-item small,.opportunity-item p{font-size:11px;color:#758196;margin:5px 0 0}
 .tracker-actions{display:flex;gap:9px;flex-wrap:wrap}
 @media(max-width:760px){.growth-grid{grid-template-columns:1fr}.growth-card{padding:19px}}
+
+
+/* Client Workbench additions */
+.workbench-section{background:#f7f8fc}
+.workbench-output{display:block;width:100%;margin:14px 0 10px;padding:13px;border:1px solid #dfe4ec;border-radius:9px;background:#fbfcff;color:#253249;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}
+.growth-card textarea:not(.workbench-output){display:block;width:100%;margin-top:7px;padding:11px;border:1px solid #dfe4ec;border-radius:8px;background:#fff;color:#172235;font:inherit;font-size:13px;resize:vertical}
+.growth-card input:focus,.growth-card select:focus,.growth-card textarea:focus{outline:2px solid #8c79ef;outline-offset:1px}
